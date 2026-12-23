@@ -14,17 +14,15 @@
 <a href="https://github.com/muhammad-fiaz/zig-dependabot/actions/workflows/github-code-scanning/codeql"><img src="https://github.com/muhammad-fiaz/zig-dependabot/actions/workflows/github-code-scanning/codeql/badge.svg" alt="CodeQL"></a>
 <img src="https://img.shields.io/badge/platforms-linux%20%7C%20windows%20%7C%20macos-blue" alt="Supported Platforms">
 <a href="https://github.com/muhammad-fiaz/zig-dependabot/releases/latest"><img src="https://img.shields.io/github/v/release/muhammad-fiaz/zig-dependabot?label=Latest%20Release&style=flat-square" alt="Latest Release"></a>
-<a href="https://pay.muhammadfiaz.com"><img src="https://img.shields.io/badge/Sponsor-pay.muhammadfiaz.com-ff69b4?style=flat&logo=heart" alt="Sponsor"></a>
-<a href="https://github.com/sponsors/muhammad-fiaz"><img src="https://img.shields.io/badge/Sponsor-💖-pink?style=social&logo=github" alt="GitHub Sponsors"></a>
 <a href="https://hits.sh/github.com/muhammad-fiaz/zig-dependabot/"><img alt="Hits" src="https://hits.sh/github.com/muhammad-fiaz/zig-dependabot.svg"/></a>
-
+<a href="https://github.com/sponsors/muhammad-fiaz"><img src="https://img.shields.io/badge/GitHub%20Sponsors-Sponsor-181717?logo=github" alt="GitHub Sponsors"></a>
 
 <table align="center">
-  <tr>
-    <td align="center"><a href="#usage"><b>Usage</b></a></td>
-    <td align="center"><a href="#inputs"><b>Inputs</b></a></td>
-    <td align="center"><a href="CONTRIBUTING.md"><b>Contributing</b></a></td>
-  </tr>
+ <tr>
+ <td align="center"><a href="#usage"><b>Usage</b></a></td>
+ <td align="center"><a href="#inputs"><b>Inputs</b></a></td>
+ <td align="center"><a href="CONTRIBUTING.md"><b>Contributing</b></a></td>
+ </tr>
 </table>
 
 </div>
@@ -41,40 +39,40 @@ Create a workflow file `.github/workflows/zig-dependabot.yml`.
 name: Zig Dependabot
 
 on:
-  schedule:
-    - cron: '0 0 * * *' # Run daily at midnight
-  workflow_dispatch: # Allow manual trigger
+ schedule:
+ - cron: '0 0 * * *' # Run daily at midnight
+ workflow_dispatch: # Allow manual trigger
 
 permissions:
-  contents: write # Required to push update branches
-  pull-requests: write # Required to create and manage PRs
-  issues: write # Required if you enabled issue creation
+ contents: write # Required to push update branches
+ pull-requests: write # Required to create and manage PRs
+ issues: write # Required if you enabled issue creation
 
 jobs:
-  update-deps:
-    runs-on: ubuntu-latest
-    steps:
-      - name: Checkout
-        uses: actions/checkout@v5
+ update-deps:
+ runs-on: ubuntu-latest
+ steps:
+ - name: Checkout
+ uses: actions/checkout@v5
 
-      - name: Setup Zig
-        uses: mlugg/setup-zig@v2
-        with:
-          version: master
+ - name: Setup Zig
+ uses: mlugg/setup-zig@v2
+ with:
+ version: master
 
-      - name: Run Zig Dependabot
-        uses: muhammad-fiaz/zig-dependabot@v1
-        with:
-          token: ${{ secrets.GH_TOKEN }}
-          # Optional: Add extra trusted domains
-          extra_domains: 'git.sr.ht, my-gitea.com'
-          create_pr: true # default true
-          # Optional: create issue along with PR
-          create_issue: false
-          # Optional: Reopen closed PRs/Issues
-          reopen: false
-          # Optional: Close outdated PRs/Issues
-          close_old: false
+ - name: Run Zig Dependabot
+ uses: muhammad-fiaz/zig-dependabot@v1
+ with:
+ token: ${{ secrets.GH_TOKEN }}
+ # Optional: Add extra trusted domains
+ extra_domains: 'git.sr.ht, my-gitea.com'
+ create_pr: true # default true
+ # Optional: create issue along with PR
+ create_issue: false
+ # Optional: Reopen closed PRs/Issues
+ reopen: false
+ # Optional: Close outdated PRs/Issues
+ close_old: false
 ```
 
 ### Inputs
@@ -102,3 +100,7 @@ If you are using a restrictive token or Fine-grained PAT, ensure it has these sc
 
 Since `zig-dependabot` runs purely to update dependencies, it does not run your tests locally to save time and resources.
 It is highly recommended to have a separate CI workflow (e.g., `on: pull_request`) that runs `zig build` and `zig build test` to validate the PRs created by this action.
+
+## Support
+
+If this project helps you, support its development through [GitHub Sponsors](https://github.com/sponsors/muhammad-fiaz).
